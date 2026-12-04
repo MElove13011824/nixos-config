@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(nix search:*)",
+      "Bash(nh os:*)",
+      "Bash(sudo cat:*)",
+      "Bash(cat:*)",
+      "Bash(journalctl:*)",
+      "Bash(sudo rfkill:*)",
+      "Bash(git -C /home/karlo/nixos-config status --short)",
+      "Bash(nix flake:*)",
+      "Bash(nix eval:*)",
+      "Bash(git add:*)",
+      "Read(//home/karlo/**)",
+      "Read(//nix/store/**)",
+      "Bash(git config:*)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:wiki.hypr.land)",
+      "WebFetch(domain:hypr.land)",
+      "Bash(gh release *)",
+      "Bash(hyprctl reload *)",
+      "Bash(hyprctl clients *)",
+      "Bash(systemctl --user status dms.service --no-pager -l)",
+      "Bash(python3 -c ' *)",
+      "WebFetch(domain:quickshell.org)"
+    ],
+    "deny": []
+  }
+}

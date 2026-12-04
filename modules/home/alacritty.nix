@@ -1,0 +1,45 @@
+{ config, pkgs, lib, ... }:
+
+{
+  home.packages = [ pkgs.alacritty ];
+
+  environment.etc."alacritty/alacritty.toml".text = ''
+    [window]
+    opacity = 0.9
+    decorations = "Full"
+    padding.x = 8
+    padding.y = 8
+
+    [font]
+    normal.family = "FiraCode Nerd Font"
+    size = 13.0
+
+    [colors.primary]
+    background = "0x1e1e2e"
+    foreground = "0xcdd6f4"
+
+    [colors.normal]
+    black   = "0x45475a"
+    red     = "0xf38ba8"
+    green   = "0xa6e3a1"
+    yellow  = "0xf9e2af"
+    blue    = "0x89b4fa"
+    magenta = "0xf5c2e7"
+    cyan    = "0x94e2d5"
+    white   = "0xbac2de"
+
+    [colors.bright]
+    black   = "0x585b70"
+    red     = "0xf38ba8"
+    green   = "0xa6e3a1"
+    yellow  = "0xf9e2af"
+    blue    = "0x89b4fa"
+    magenta = "0xf5c2e7"
+    cyan    = "0x94e2d5"
+    white   = "0xa6adc8"
+
+    [colors.cursor]
+    text = "0x1e1e2e"
+    cursor = "0xf5e0dc"
+  '';
+}
