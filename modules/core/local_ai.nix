@@ -39,7 +39,7 @@
     # Models are downloaded automatically after the service starts
     # (needs NixOS 24.11+ / unstable)
     loadModels = [
-      "mistral"           # 7B, ~4 GB
+      "mistral:7b"           # 7B, ~4 GB
       "qwen2.5-coder:7b"  # code model (chat/edit)
       "qwen2.5-coder:1.5b" # fast model for inline autocomplete
     ];

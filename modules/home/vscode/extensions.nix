@@ -29,7 +29,11 @@ in
         mkhl.direnv
         gitlab.gitlab-workflow
 
-    
+        james-yu.latex-workshop
+        ## Tools
+        #vscode-icons.icon-theme
+        #vscode-icons.cabal-theme
+        #vscode-icons.github-icons
         ]);
 
       # ++ (with pkgs.vscode-marketplace; [
