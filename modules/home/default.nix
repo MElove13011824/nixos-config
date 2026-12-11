@@ -5,7 +5,6 @@
     ./nvim.nix
     ./kde.nix
     ./utils.nix
-    
 #    ./proton.nix
     ./aseprite/aseprite.nix           # pixel art editor
     ./audacious.nix                   # music player

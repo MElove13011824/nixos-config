@@ -6,8 +6,8 @@
     ./printing.nix
     ./bootloader.nix
     ./hardware.nix
+    ./hyprland.nix
     ./xserver.nix
-    ./gnome.nix
     ./network.nix
     ./nh.nix
     ./pipewire.nix
