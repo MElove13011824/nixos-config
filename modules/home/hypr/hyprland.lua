@@ -1,0 +1,35 @@
+-- Hyprland configuration for NixOS
+
+hl.env("NIXOS_OZONE_WL", "1")   -- hint Electron apps (VS Code etc.) to use Wayland
+hl.env("XCURSOR_SIZE", "24")
+ 
+-- General look: black, minimal
+hl.config({
+  general = {
+    gaps_in     = 4,
+    gaps_out    = 8,
+    border_size = 1,
+    layout      = "dwindle",
+  },
+ 
+  decoration = {
+    rounding = 0,
+  },
+ 
+  input = {
+    kb_layout    = "de",   -- change to "us" or "de,us" if needed
+    follow_mouse = 1,
+  },
+ 
+  misc = {
+    disable_hyprland_logo = true,
+  },
+})
+ 
+-- Autostart
+hl.on("hyprland.start", function()
+  -- hl.exec_cmd("code")   -- uncomment to always have VS Code open on login
+end)
+ 
+-- Keybinds live in their own file
+require("keybinds")

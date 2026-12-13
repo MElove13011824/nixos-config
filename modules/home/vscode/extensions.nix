@@ -21,10 +21,6 @@ in
         llvm-vs-code-extensions.vscode-clangd
         ziglang.vscode-zig
         tamasfe.even-better-toml
-
-        github.copilot
-        github.copilot-chat
-
         jnoortheen.nix-ide
         mkhl.direnv
         gitlab.gitlab-workflow

@@ -1,6 +1,9 @@
 { pkgs, ... }:
 {
+  programs.seahorse.enable = true;
   services = {
+    gnome.gnome-keyring.enable = true;
+
     gvfs.enable = true;
     gnome = {
       tinysparql.enable = true;

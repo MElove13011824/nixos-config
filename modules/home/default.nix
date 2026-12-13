@@ -22,6 +22,7 @@
     ./gnome.nix                       # gnome apps
     ./gtk.nix                         # gtk theme
     ./home.nix                        # additional home packages
+    ./hyprland.nix                    # Hyprland user configuration
     ./kitty.nix                       # terminal
     ./lazygit.nix
     ./micro.nix                       # nano replacement
@@ -37,6 +38,7 @@
     ./obsidian.nix
     # ./viewnior.nix                    # image viewer
     ./vscode                          # Visual Studio Code
+    ./rofi.nix
     ./xdg-mimes.nix                   # xdg config
     ./zsh                             # shell
   ];

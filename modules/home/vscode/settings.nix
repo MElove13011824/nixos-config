@@ -2,10 +2,12 @@
 let
   settings = {
       "update.mode" = "none";
-      "extensions.autoUpdate" = false;
+      "extensions.autoUpdate" = true;
       "window.titleBarStyle" = "custom";
 
       "window.menuBarVisibility" = "toggle";
+      "window.openFilesInNewWindow" = "off";
+
       "material-icon-theme.folders.theme" = "classic";
       "vsicons.dontShowNewVersionMessage" = true;
       "explorer.confirmDragAndDrop" = false;
@@ -28,7 +30,7 @@ let
       "breadcrumbs.enabled" = false;
       "editor.renderControlCharacters" = false;
       "workbench.activityBar.location" = "hidden";
-      "workbench.statusBar.visible" = false;
+      "workbench.statusBar.visible" = true;
       "editor.scrollbar.verticalScrollbarSize" = 2;
       "editor.scrollbar.horizontalScrollbarSize" = 2;
       "editor.scrollbar.vertical" = "hidden";
@@ -49,6 +51,15 @@ let
 
       "nix.serverPath" = "nixd";
       "nix.enableLanguageServer" = true;
+    #vim keybindings
+    
+       "vim.leader" = "<space>";
+       "vim.normalModeKeyBindingsNonRecursive" = [
+    {
+      before = [ "<leader>" "f" ];
+      commands = [ "workbench.action.quickOpen" ];
+    }
+  ];
   };
   settingsSource = pkgs.writeText "vscode-user-settings.json" (builtins.toJSON settings);
   target = "$HOME/.config/Code/User/settings.json";
@@ -60,8 +71,14 @@ in
     fi
   '';
 
-  home.activation.seedWritableVscodeSettings = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-    if [ ! -e "${target}" ]; then
+  home.activation.mergeVscodeSettings = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    if [ -e "${target}" ]; then
+      tmp="$(mktemp)"
+      if ${pkgs.jq}/bin/jq -s '.[0] * .[1]' "${target}" ${settingsSource} > "$tmp"; then
+        install -m 0644 "$tmp" "${target}"
+      fi
+      rm -f "$tmp"
+    else
       install -D -m 0644 ${settingsSource} "${target}"
     fi
   '';

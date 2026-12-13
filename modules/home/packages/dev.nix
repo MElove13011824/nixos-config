@@ -3,7 +3,7 @@
   # Temporarily disable all dev packages to debug Python 3.13 cython compatibility issue
   home.packages = with pkgs; [
     # ## Lsp
-    # nixd # nix
+    nixd # nix
 
     # ## formating
     # shfmt
