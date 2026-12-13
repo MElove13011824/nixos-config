@@ -2,6 +2,7 @@
 {
   imports = [
 #    ./alacritty.nix
+    ./awww.nix
     ./nvim.nix
     ./kde.nix
     ./utils.nix
@@ -14,7 +15,8 @@
     ./cava.nix                        # audio visualizer
     ./discord.nix                     # discord
     ./fastfetch.nix                   # fetch tool
-    ./flow.nix                        # terminal text editor
+    ./flow.nix   
+    ./waypaper.nix                    # wallpaper                     # terminal text editor
     ./fzf.nix                         # fuzzy finder
     ./gaming.nix                      # packages related to gaming
     ./ghostty.nix                     # terminal

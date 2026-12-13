@@ -31,6 +31,7 @@ for i = 1, 9 do
   local key = tostring(i)
   hl.bind(mainMod .. " + " .. key,           hl.dsp.focus({ workspace = i }))
   hl.bind(mainMod .. " + SHIFT + " .. key,   hl.dsp.window.move({ workspace = i }))
+  hl.bind(mainMod .. " + CTRL + " .. key,    hl.dsp.window.move({ workspace = i, follow = false}))
 end
 
 -- Media keys
@@ -39,3 +40,6 @@ hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDI
 hl.bind("XF86AudioMute",         hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl set 5%+"),                          { locked = true, repeating = true })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"),                          { locked = true, repeating = true })
+
+hl.bind(mainMod .. "+ W", hl.dsp.exec_cmd("waypaper"))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("zen-beta"))

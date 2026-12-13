@@ -25,9 +25,16 @@ hl.config({
     disable_hyprland_logo = true,
   },
 })
- 
+hl.window_rule({ match = { class = "^([Aa]nki)$" },     workspace = "1 silent" })
+hl.window_rule({ match = { class = "^([Cc]ode)$" },     workspace = "2 silent" })
+
 -- Autostart
 hl.on("hyprland.start", function()
+  hl.exec_cmd("waypaper --restore")   -- start waypaper on login
+  hl.exec_cmd("zen-beta")
+  hl.exec_cmd("anki")
+  hl.exec_cmd("code")
+  
   -- hl.exec_cmd("code")   -- uncomment to always have VS Code open on login
 end)
  
