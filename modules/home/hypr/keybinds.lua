@@ -4,7 +4,7 @@
 local mainMod  = "SUPER"
 local terminal = "kitty"
 local menu     = "rofi -show drun"
-
+local floatWin = { float = true, size = { 900, 600 }, center = true }
 -- Apps
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))   -- spawn terminal
 hl.bind(mainMod .. " + D",      hl.dsp.exec_cmd(menu))       -- launcher (rofi)
@@ -43,3 +43,9 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl set 5%-"),      
 
 hl.bind(mainMod .. "+ W", hl.dsp.exec_cmd("waypaper"))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("zen-beta"))
+
+
+hl.bind(mainMod .. " + N",         hl.dsp.exec_cmd("nm-connection-editor", floatWin))
+hl.bind(mainMod .. " + SHIFT + B", hl.dsp.exec_cmd("overskride", floatWin))
+
+hl.bind(mainMod .. " + SHIFT + E", hl.dsp.exec_cmd("pkill wlogout || wlogout", floatWin))

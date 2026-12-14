@@ -34,9 +34,10 @@ hl.on("hyprland.start", function()
   hl.exec_cmd("zen-beta")
   hl.exec_cmd("anki")
   hl.exec_cmd("code")
+  --hl.exec_cmd("dms run")
+end)
   
   -- hl.exec_cmd("code")   -- uncomment to always have VS Code open on login
-end)
  
 -- Keybinds live in their own file
 require("keybinds")

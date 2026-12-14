@@ -20,6 +20,7 @@
     ./flatpak.nix
     ./user.nix
     ./virtualization.nix
+    ./dms.nix
     ./code.nix
   ];
 }

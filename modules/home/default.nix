@@ -43,5 +43,7 @@
     ./rofi.nix
     ./xdg-mimes.nix                   # xdg config
     ./zsh                             # shell
+    ./wlogout.nix
+    
   ];
 }
